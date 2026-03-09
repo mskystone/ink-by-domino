@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ink by Domino | Tattoo Artist · Deep Ellum, Dallas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; color: #f0f0f0; background: #0a0a0a; }
+
+  .demo-banner {
+    background: #7c3aed;
+    color: #fff;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .demo-banner a { color: #ddd6fe; text-decoration: underline; }
+
+  nav {
+    background: #0a0a0a;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1f1f1f;
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: #7c3aed; letter-spacing: 3px; }
+  .nav-links a { color: #888; text-decoration: none; margin-left: 28px; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links a:hover { color: #7c3aed; }
+
+  .hero {
+    background: #0a0a0a;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(124,58,237,0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-tag { font-size: 12px; letter-spacing: 5px; color: #7c3aed; text-transform: uppercase; font-weight: 600; margin-bottom: 24px; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 90px; letter-spacing: 6px; color: #fff; line-height: 0.9; margin-bottom: 20px; }
+  .hero h1 span { color: #7c3aed; }
+  .hero-sub { font-size: 18px; color: #777; max-width: 500px; margin: 0 auto 40px; line-height: 1.7; font-weight: 300; }
+  .cta-btn { background: #7c3aed; color: #fff; padding: 14px 40px; font-size: 14px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; display: inline-block; }
+  .cta-btn:hover { background: #6d28d9; }
+
+  .services {
+    background: #111;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .services h2 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 4px; color: #fff; margin-bottom: 8px; }
+  .purple-line { width: 60px; height: 3px; background: #7c3aed; margin: 0 auto 48px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; }
+  .service-card { background: #1a1a1a; padding: 32px 24px; border: 1px solid #2a2a2a; text-align: left; }
+  .service-card:hover { border-color: #7c3aed; }
+  .service-icon { font-size: 28px; margin-bottom: 12px; }
+  .service-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 2px; color: #fff; margin-bottom: 8px; }
+  .service-card p { font-size: 14px; color: #777; line-height: 1.6; }
+
+  .about {
+    background: #0a0a0a;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .about h2 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 4px; color: #7c3aed; margin-bottom: 20px; }
+  .about p { font-size: 17px; color: #888; max-width: 640px; margin: 0 auto 16px; line-height: 1.8; font-weight: 300; }
+  .about-tag { display: inline-block; border: 1px solid #7c3aed; color: #7c3aed; padding: 8px 24px; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-top: 24px; }
+
+  .contact {
+    background: #111;
+    padding: 80px 40px;
+    text-align: center;
+  }
+  .contact h2 { font-family: 'Bebas Neue', sans-serif; font-size: 52px; letter-spacing: 4px; color: #fff; margin-bottom: 8px; }
+  .contact-sub { color: #666; margin-bottom: 48px; font-weight: 300; }
+  .contact-grid { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; margin-bottom: 40px; }
+  .contact-item .label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #7c3aed; margin-bottom: 8px; font-weight: 600; }
+  .contact-item .value { font-size: 16px; color: #ccc; }
+  .note { color: #555; font-size: 13px; margin-bottom: 32px; font-style: italic; }
+
+  footer { background: #000; color: #444; text-align: center; padding: 24px; font-size: 13px; }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 60px; }
+    .contact-grid { flex-direction: column; gap: 24px; }
+    nav { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  🎨 WEBSITE PREVIEW — Contact <a href="mailto:morgan@skystonedigital.com">morgan@skystonedigital.com</a> to claim this site
+</div>
+
+<nav>
+  <div class="logo">INK BY DOMINO</div>
+  <div class="nav-links">
+    <a href="#services">Work</a>
+    <a href="#about">Artist</a>
+    <a href="#contact">Book</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-tag">✦ Deep Ellum · Dallas, TX ✦</p>
+    <h1>Ink<br><span>By</span><br>Domino</h1>
+    <p class="hero-sub">Custom tattoo artistry rooted in fine line, blackwork, and neo-traditional. Every piece is made for you, and only you.</p>
+    <a href="#contact" class="cta-btn">Book a Consultation</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2>Specialties</h2>
+  <div class="purple-line"></div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">✏️</div>
+      <h3>Fine Line</h3>
+      <p>Delicate, precise linework with incredible detail. Minimalist and timeless.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⬛</div>
+      <h3>Blackwork</h3>
+      <p>Bold black ink pieces ranging from geometric to illustrative styles.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌹</div>
+      <h3>Neo-Traditional</h3>
+      <p>Classic imagery with a contemporary, illustrative twist and rich colors.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <h3>Cover-Ups</h3>
+      <p>Transform old or unwanted tattoos into something you love again.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💠</div>
+      <h3>Custom Designs</h3>
+      <p>Bring your concept — Domino will turn your vision into wearable art.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Touch-Ups</h3>
+      <p>Free touch-ups within 3 months on all Domino originals.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>The Artist</h2>
+  <p>Domino has been tattooing since 2014, working out of studios across Dallas before going independent. Self-taught in the streets of Deep Ellum, her work blends raw skill with a love for storytelling through skin.</p>
+  <p>She works by appointment only and takes on limited bookings each month to give every client the time and attention their piece deserves.</p>
+  <div class="about-tag">Limited Slots · Book Early</div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Book a Consultation</h2>
+  <p class="contact-sub">All work is by appointment. DM, text, or email to get started.</p>
+  <p class="note">Please include your idea, placement, and size when reaching out.</p>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="label">Text / DM</div>
+      <div class="value">(214) 555-0817</div>
+    </div>
+    <div class="contact-item">
+      <div class="label">Email</div>
+      <div class="value">inkbydomino@gmail.com</div>
+    </div>
+    <div class="contact-item">
+      <div class="label">Studio</div>
+      <div class="value">Deep Ellum, Dallas, TX</div>
+    </div>
+    <div class="contact-item">
+      <div class="label">Booking</div>
+      <div class="value">By Appointment Only</div>
+    </div>
+  </div>
+  <a href="mailto:inkbydomino@gmail.com" class="cta-btn">Email to Book</a>
+</section>
+
+<footer>
+  &copy; 2026 Ink by Domino · Deep Ellum, Dallas, TX · inkbydomino@gmail.com
+</footer>
+
+</body>
+</html>
